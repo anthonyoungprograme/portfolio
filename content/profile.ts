@@ -14,7 +14,8 @@ export const profile = {
   location: "New York City",
   /** Path under /public, e.g. "/portrait.jpg". Leave null to show the monogram. */
   photo: "/portrait.jpg" as string | null,
-  headline: "From Census APIs to sales forecasts — I collect, clean, model, and explain data so teams can act on it.",
+  headline: "I build data pipelines in Python and SQL, and turn messy data into analysis and dashboards that teams can use.",
+  keywords: ["Python", "SQL", "ETL", "pandas", "Tableau", "Excel", "Supabase"],
   intro:
     "I’m a Data Science student at Columbia who works across the data lifecycle: building Python and SQL pipelines, analyzing sales, demand, and economic data, and applying machine learning. I built a nationwide housing-affordability index from Census data, standardize multi-year KPI reporting at Columbia Global, supported demand forecasting for a product launch at Makera, and co-built a 2nd-place AI transit-safety platform.",
   seeking: "Seeking Summer 2027 internships in data science & AI, data engineering, and business & financial analytics.",

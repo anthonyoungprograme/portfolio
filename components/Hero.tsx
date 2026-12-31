@@ -23,9 +23,17 @@ export default function Hero() {
           </h1>
           <p className="mt-4 font-mono text-xs text-muted">{profile.affiliation}</p>
 
-          <p className="mt-10 max-w-[30ch] font-serif text-2xl italic leading-snug text-ink md:text-[2rem] md:leading-[1.2]">
+          <p className="mt-10 max-w-[34ch] font-serif text-2xl italic leading-snug text-ink md:text-[2rem] md:leading-[1.2]">
             {profile.headline}
           </p>
+          <ul aria-label="Core tools" className="mt-5 flex flex-wrap gap-x-3 gap-y-1 font-mono text-[12px] text-muted">
+            {profile.keywords.map((k, i) => (
+              <li key={k} className="flex items-center gap-3">
+                {i > 0 && <span aria-hidden="true" className="text-rule">·</span>}
+                <span className="text-ink/80">{k}</span>
+              </li>
+            ))}
+          </ul>
           <p className="mt-6 max-w-[62ch] text-[15.5px] leading-relaxed text-ink/80">{profile.intro}</p>
 
           <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3 text-[15px]">
