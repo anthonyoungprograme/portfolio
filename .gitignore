@@ -1,0 +1,12 @@
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+.env*
+.DS_Store
+# Private source material never belongs in the public repo
+private/
+preview/
+PROJECT_STATUS.md
+REVIEW_FOR_CHATGPT.md

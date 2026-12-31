@@ -1,0 +1,108 @@
+@import "@fontsource-variable/newsreader/opsz.css";
+@import "@fontsource-variable/newsreader/opsz-italic.css";
+@import "@fontsource/ibm-plex-sans/400.css";
+@import "@fontsource/ibm-plex-sans/500.css";
+@import "@fontsource/ibm-plex-sans/600.css";
+@import "@fontsource/ibm-plex-sans/400-italic.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-ivory text-ink font-sans antialiased;
+    font-feature-settings: "kern", "liga";
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: #1d4f91;
+    color: #f7f4ee;
+  }
+  :focus-visible {
+    outline: 2px solid #1d4f91;
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-page px-6 md:px-10;
+  }
+  .label {
+    @apply font-mono text-[11px] uppercase tracking-[0.14em] text-muted;
+  }
+  /* Underline that draws in on hover — the site's one signature interaction */
+  .link {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.35s ease, color 0.2s ease;
+    padding-bottom: 1px;
+  }
+  .link:hover,
+  .link:focus-visible {
+    background-size: 100% 1px;
+    color: #1d4f91;
+  }
+  .link-static {
+    background-image: linear-gradient(#d9d4c9, #d9d4c9);
+    background-size: 100% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    padding-bottom: 1px;
+    transition: background-image 0.2s ease, color 0.2s ease;
+  }
+  .link-static:hover,
+  .link-static:focus-visible {
+    background-image: linear-gradient(#1d4f91, #1d4f91);
+    color: #1d4f91;
+  }
+  .dash-list > li {
+    @apply relative pl-5;
+  }
+  .dash-list > li::before {
+    content: "—";
+    @apply absolute left-0 text-rule;
+  }
+}
+
+/* Reveal-on-scroll: only active once JS has marked the document, so content
+   is always visible without JavaScript. */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.js .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+@media print {
+  header[role="banner"],
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: white;
+  }
+}
